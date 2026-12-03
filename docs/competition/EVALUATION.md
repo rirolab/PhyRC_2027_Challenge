@@ -61,12 +61,14 @@ Points, once earned, are kept even if the state changes later.
 
 ## Physics: shirt–manikin friction
 
-From leaderboard checkpoint 2 (Dec 1, 2026) onward, the shirt and the manikin have a friction coefficient of **0.35**
-(roughly fabric on dry skin). Checkpoint 1 used 0 (frictionless), which let the shirt slide over the arms unrealistically.
+From leaderboard checkpoint 3 (Dec 4, 2026) onward, the shirt and the manikin have a friction coefficient of **0.5**
+(typical of a cotton shirt on dry skin). Checkpoint 2 used 0.35, and checkpoint 1 used 0 (frictionless), which let the shirt
+slide over the arms unrealistically.
 The value is the default of `STRETCH4_HUMAN_CONTACT_FRICTION` in `Env_Config/Garment/ZeroSceneFriction.py`, applied with
 combine mode `min` to the manikin's collision body and hand spheres and to the shirt's own material, so cloth-on-cloth
-contact also uses 0.35. Gripper and table friction stay at 0.5. Teleop data recorded before this change was collected
-without shirt–manikin friction.
+contact also uses 0.5. Gripper and table friction stay at 0.5. Teleop data recorded with earlier code was collected with
+lower shirt–manikin friction (0 before Nov 19, 0.35 until Dec 2). To reproduce a checkpoint-2 run, set
+`STRETCH4_HUMAN_CONTACT_FRICTION=0.35`; `./run.sh` passes it into the container.
 
 ## Ranking
 
